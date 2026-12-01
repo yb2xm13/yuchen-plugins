@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宇辰视听插件订阅源</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+      --text: #e8ecf8;
+      --muted: #9aa6c4;
+      --accent: #6c8cff;
+      --accent2: #9d6cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(108,140,255,.22), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(157,108,255,.20), transparent 36%),
+        var(--bg);
+    }
+    main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 72px; }
+    .hero { text-align: center; margin-bottom: 36px; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 6vw, 52px);
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff, #9db4ff 55%, #c2a0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub { margin: 0; color: var(--muted); font-size: 15px; }
+    .panel {
+      margin-top: 28px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    .label { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .url-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    code {
+      flex: 1 1 420px;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.28);
+      color: #dce6ff;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+    button, a.btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 8px 24px rgba(108,140,255,.28);
+    }
+    button:hover, a.btn:hover { filter: brightness(1.08); }
+    .stats { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+    .stat {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stat b { color: var(--text); font-size: 17px; margin-right: 6px; }
+    .card {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.045);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(108,140,255,.18);
+      color: #b9c7ff;
+      font-size: 11px;
+      vertical-align: middle;
+    }
+    .meta { margin-top: 12px; color: #7f8bad; font-size: 12px; }
+    footer { margin-top: 24px; text-align: center; color: #6f7b99; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>宇辰视听插件订阅源</h1>
+      <p class="sub">iOS / Android 通用 · idj1 插件协议 · 静态 HTTPS 订阅</p>
+    </section>
+
+    <section class="panel">
+      <div class="label">订阅地址</div>
+      <div class="url-row">
+        <code id="subUrl">https://yb2xm13.github.io/yuchen-plugins/subscription.json</code>
+        <button type="button" onclick="copyUrl()">复制订阅地址</button>
+      </div>
+      <div class="url-row" style="margin-top:12px">
+        <a class="btn" href="subscription.json" target="_blank" rel="noreferrer">查看原始 JSON</a>
+        <a class="btn" href="packages/hongguo.idjplugin" download>下载插件包</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1</b>个插件</div>
+        <div class="stat"><b>1</b>个短剧源</div>
+        <div class="stat"><b>0</b>个成人源</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="label">插件列表</div>
+      <div style="margin-top:16px">
+        <article class="card">
+          <div>
+            <h2>红果短剧 <span class="tag">短剧</span></h2>
+            <p>榜单目录、搜索联想、剧星榜、演员主页与全集播放地址解析。</p>
+            <div class="meta">ID：com.iduanju.hongguo · 版本：1.1.0 · 作者：iDuanJu</div>
+          </div>
+          <a class="btn" href="packages/hongguo.idjplugin" download>下载</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="guide">
+      <div class="label">导入方法</div>
+      <div class="card" style="margin-top:16px;display:block">
+        <p>1. 复制上方订阅地址。<br>
+           2. 打开宇辰视听 App，进入插件管理 / 订阅管理。<br>
+           3. 粘贴订阅地址并添加，然后刷新订阅、安装插件。</p>
+      </div>
+    </section>
+
+    <footer>静态站点由 GitHub Pages 提供 · 更新只需提交新的 JSON 和插件包</footer>
+  </main>
+
+  <script>
+    function copyUrl() {
+      const text = document.getElementById('subUrl').textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.currentTarget;
+        const old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

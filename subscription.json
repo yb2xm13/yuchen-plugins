@@ -1,0 +1,14 @@
+{
+  "name": "宇辰视听插件订阅源",
+  "plugins": [
+    {
+      "id": "com.iduanju.hongguo",
+      "name": "红果短剧",
+      "version": "1.1.0",
+      "type": "shortdrama",
+      "adult": false,
+      "description": "红果免费短剧：榜单目录、搜索联想、剧星榜、演员主页与全集播放地址解析。",
+      "manifest": "packages/hongguo.idjplugin"
+    }
+  ]
+}
